@@ -22,6 +22,9 @@ object AdPolicy {
     /** Someone who opens the app and finishes a saved round at once is not met by an ad. */
     const val QUIET_AFTER_START_MS = 60_000L
 
+    /** How long to wait after a failed request: 15 s, 30 s, 1 min, 2 min, then every 4 minutes. */
+    fun retryDelayMs(failuresBefore: Int) = 15_000L shl failuresBefore.coerceIn(0, 4)
+
     fun mode(roundsFinished: Int) = if (roundsFinished <= LIGHT_ROUNDS) Mode.LIGHT else Mode.BALANCED
 
     /**

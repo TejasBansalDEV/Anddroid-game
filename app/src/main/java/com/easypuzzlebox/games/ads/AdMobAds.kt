@@ -73,7 +73,10 @@ class AdMobAds(private val app: Application, private val store: Store) : Ads {
     private var sdkStarting = false
     private var askingConsent = false
     private var consentUpToDate = false
+    private var consentFailures = 0
     private var currentActivity = WeakReference<Activity>(null)
+
+    private val tryAgain = Runnable { wakeUp() }
 
     private fun onMain(block: () -> Unit) {
         if (Looper.myLooper() == Looper.getMainLooper()) block() else main.post(block)
@@ -124,6 +127,7 @@ class AdMobAds(private val app: Application, private val store: Store) : Ads {
             ConsentRequestParameters.Builder().build(),
             {
                 consentUpToDate = true
+                consentFailures = 0
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
                     if (error != null) Log.w(TAG, "Consent form: ${error.message}")
                     askingConsent = false
@@ -134,6 +138,10 @@ class AdMobAds(private val app: Application, private val store: Store) : Ads {
                 Log.w(TAG, "Consent update: ${error.message}")
                 askingConsent = false
                 startSdk()
+                // Without an answer there are no ads, so try again soon rather than at the next visit.
+                val wait = AdPolicy.retryDelayMs(consentFailures++)
+                main.removeCallbacks(tryAgain)
+                main.postDelayed(tryAgain, wait)
             },
         )
         // A choice from an earlier visit is enough to begin with.

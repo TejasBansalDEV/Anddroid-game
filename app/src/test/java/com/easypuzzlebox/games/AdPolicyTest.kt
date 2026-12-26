@@ -17,4 +17,9 @@ class AdPolicyTest {
         assertFalse(AdPolicy.mayShowFullScreen(50, hour, 0, hour - AdPolicy.MIN_GAP_MS + 1))
         assertTrue(AdPolicy.mayShowFullScreen(50, hour, 0, hour - AdPolicy.MIN_GAP_MS))
     }
+
+    @Test fun `failed requests are tried again, less and less often`() {
+        assertEquals(listOf(15L, 30L, 60L, 120L, 240L, 240L), (0..5).map { AdPolicy.retryDelayMs(it) / 1000 })
+        assertEquals(240_000L, AdPolicy.retryDelayMs(1000))
+    }
 }
