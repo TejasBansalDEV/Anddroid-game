@@ -18,7 +18,7 @@ class Store(context: Context) {
 
     var sound by setting("sound", true)
     var vibration by setting("vibration", true)
-    var symbols by setting("symbols", true)
+    var symbols by setting("symbols", false)
 
     private fun setting(key: String, default: Boolean) = object {
         private var state by mutableStateOf(prefs.getBoolean(key, default))

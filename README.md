@@ -16,7 +16,7 @@ app is free and earns money with ads, which show only when the phone is online.
 
 - Large text in Atkinson Hyperlegible, a typeface designed for people with low vision
 - Dark text on warm paper, big buttons, one-finger play, no timers
-- Water colours also carry shapes, so nobody has to rely on colour alone
+- Water colours can carry shapes too, for people who find colours hard to tell apart (off by default, in Settings)
 - Block pieces can be dragged, or tapped and then placed with a second tap
 - Every move is saved at once: a phone call never costs anyone their game
 - Labels for TalkBack, Android's screen reader

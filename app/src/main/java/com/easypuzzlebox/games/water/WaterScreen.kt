@@ -370,7 +370,7 @@ private fun DrawScope.drawPointer(tip: Offset, size: Float, down: Boolean) {
     drawPath(arrow, Palette.water)
 }
 
-/** One shape per colour, so nobody has to rely on colour alone. */
+/** One shape per colour, for people who find colours hard to tell apart. Off until switched on in Settings. */
 fun DrawScope.drawSymbol(color: Int, c: Offset, r: Float) {
     val dark = color in setOf(2, 5, 6, 7)
     val ink = if (dark) Color(0xB3322A20) else Color(0xD9FFFFFF)

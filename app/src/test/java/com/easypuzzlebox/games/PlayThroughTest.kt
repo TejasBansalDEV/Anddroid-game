@@ -3,8 +3,10 @@ package com.easypuzzlebox.games
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.easypuzzlebox.games.blocks.BlocksGame
 import com.easypuzzlebox.games.blocks.BlocksState
@@ -39,6 +41,21 @@ class PlayThroughTest : ScreenTestBase() {
         assertTrue(has("Level 2"))
         assertEquals(2, store.level(Game.WATER))
         assertEquals("an ad chance only once per round", 1, ads.rounds)
+    }
+
+    @Test fun `water shapes are off until switched on in settings`() {
+        assertFalse(store.symbols)
+        store.setLevel(Game.WATER, 500) // a level with every colour
+        start()
+        tapText("Water Sort")
+        waitForTag("tube0")
+        shoot("water-all-colours")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Settings").performClick()
+        tapText("Shapes on the water colours")
+        assertTrue(store.symbols)
+        assertTrue("remembered next time", Store(rule.activity).symbols)
     }
 
     @Test fun `tile match from the first tap to level 2`() {

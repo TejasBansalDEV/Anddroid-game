@@ -15,7 +15,7 @@ Water Sort, Sudoku, Tile Match and Block Puzzle. Big, clear and no timers.
 Four favourite puzzles in one simple app. Big pieces, large text, and never a clock.
 
 WATER SORT
-Pour from tube to tube until every tube holds one colour. Each colour has its own shape, so you can always tell them apart.
+Pour from tube to tube until every tube holds one colour. Hard to tell some colours apart? Switch on shapes in Settings, and each colour gets its own.
 
 SUDOKU
 Easy, medium or hard. Large numbers, pencil notes, and a gentle hint when you are stuck.
