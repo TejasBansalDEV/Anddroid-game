@@ -123,3 +123,18 @@ class SmallPhoneBigTextScreenshotTest : ScreenshotTests("small-phone-big-text")
 
 @Config(qualifiers = "w800dp-h1280dp-hdpi")
 class TabletScreenshotTest : ScreenshotTests("tablet")
+
+/** Pictures for the Google Play page, in the shapes Google accepts and without an ad in view. */
+@Config(qualifiers = "w411dp-h731dp-xxhdpi")
+class StorePhoneScreenshotTest : ScreenshotTests("store-phone") {
+    init {
+        ads.rewardReady = false
+    }
+}
+
+@Config(qualifiers = "w800dp-h1280dp-xhdpi")
+class StoreTabletScreenshotTest : ScreenshotTests("store-tablet") {
+    init {
+        ads.rewardReady = false
+    }
+}
