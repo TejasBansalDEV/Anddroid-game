@@ -26,6 +26,18 @@ Open `ads.properties` in the main folder and replace the four test values with y
 > for good. To try the app yourself, use a debug build, or add your phone under
 > **AdMob > Settings > Test devices**.
 
+### Check the ads on your own phone
+
+Do this once before you upload anything. In Android Studio, connect your phone and press **Run**. That installs the
+debug build, which shows Google's test ads. They are marked "Test Ad" and are safe to tap.
+
+1. With the internet on, wait up to a minute on the home screen. A **banner** appears at the bottom.
+2. Use up the hints in Water Sort and tap **Hint** again. The app offers a **reward video**. Watch it: you get the help.
+3. Finish 4 rounds, for example the first 4 Water Sort levels. After the 4th, a **full-screen ad** appears, as long as
+   the app has been open for a minute and you watched no reward video in the last 3 minutes. Close it: "Well done!"
+   shows.
+4. Switch on flight mode and play. No ads, and everything else works.
+
 ## 3. Finish the AdMob settings
 
 - **Privacy & messaging**: create and publish the *European regulations* message, and the *US states* message. The
